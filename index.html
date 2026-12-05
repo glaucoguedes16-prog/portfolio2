@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-accent="cyan" data-effects="high">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Glauco Guedes | Desenvolvedor Full Stack, Infraestrutura de TI, Redes, Cloud &amp; IA</title>
+  <meta name="description" content="Portfólio profissional interativo de Glauco Guedes — Desenvolvedor Full Stack, Especialista em Infraestrutura de TI, Redes, Sistemas, Cloud Computing e Inteligência Artificial em Catolé do Rocha, Paraíba." />
+  <meta name="keywords" content="Glauco Guedes, Desenvolvedor Full Stack, Infraestrutura de TI, Redes, Cloud Computing, Inteligência Artificial, Portfólio, Catolé do Rocha, Paraíba" />
+  <meta name="author" content="Glauco Guedes" />
+  <meta name="theme-color" content="#060b16" />
+
+  <!-- Open Graph / LinkedIn Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Glauco Guedes — Portfólio Profissional &amp; Plataforma Tecnológica" />
+  <meta property="og:description" content="Explore a trajetória, projetos Full Stack, soluções de Infraestrutura/Redes, Cloud, IA, ferramentas técnicas e Game Center interativo de Glauco Guedes." />
+  <meta property="og:image" content="./assets/images/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Glauco Guedes — Desenvolvedor Full Stack &amp; Infraestrutura de TI" />
+  <meta name="twitter:description" content="Plataforma tecnológica interativa com projetos, ferramentas de redes/TI e 4 jogos executáveis no navegador." />
+  <meta name="twitter:image" content="./assets/images/og-preview.png" />
+
+  <!-- Favicons & PWA -->
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Google Fonts (Non-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/games.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+
+  <!-- Optional External Libraries (Strictly async so slow/offline networks NEVER block startup) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" async onload="window.onLucideReady && window.onLucideReady()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" async onload="window.onChartJsReady && window.onChartJsReady()"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async onload="window.onThreeJsReady && window.onThreeJsReady()"></script>
+</head>
+<body>
+  <!-- Boot Splash Screen -->
+  <div id="bootScreen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-box">
+      <div class="boot-logo">GG</div>
+      <div class="boot-title">GLAUCO GUEDES // TECH OS</div>
+      <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+      <div class="boot-status" id="bootStatusText">Inicializando módulos da plataforma...</div>
+    </div>
+  </div>
+
+  <!-- Independent Boot Safety Watchdog (Prevents infinite loading screen on unexpected failures) -->
+  <script>
+    window.__GG_BOOT_COMPLETE__ = false;
+    window.__GG_BOOT_WARNINGS__ = [];
+    window.__GG_BOOT_WATCHDOG__ = setTimeout(function () {
+      if (window.__GG_BOOT_COMPLETE__) return;
+      var statusEl = document.getElementById('bootStatusText');
+      if (statusEl) {
+        statusEl.textContent = 'Tempo limite atingido — recuperando interface em modo seguro...';
+        statusEl.style.color = '#fbbf24';
+      }
+      console.error('[GG Boot Watchdog] A inicialização excedeu o tempo limite de segurança (3500ms). Executando recuperação.');
+      try {
+        if (window.GGDashboard && typeof window.GGDashboard.init === 'function') window.GGDashboard.init();
+        if (window.GGNavigation && typeof window.GGNavigation.init === 'function') window.GGNavigation.init();
+      } catch (err) {
+        console.error('[GG Boot Watchdog] Erro durante recuperação:', err);
+      }
+      setTimeout(function () {
+        var splash = document.getElementById('bootScreen');
+        if (splash) splash.classList.add('hidden');
+      }, 300);
+    }, 3500);
+  </script>
+
+  <!-- Top Scroll Progress -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Tech Cursor -->
+  <div id="techCursor" class="tech-cursor" aria-hidden="true"></div>
+  <div id="techCursorRing" class="tech-cursor-ring" aria-hidden="true"></div>
+
+  <!-- Background Visual Layers -->
+  <div id="cyberGrid" class="cyber-grid" aria-hidden="true"></div>
+  <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Navegação Principal">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <span class="brand-emblem">GG</span>
+          <div class="brand-text">
+            <strong>Glauco Guedes</strong>
+            <span>TECH PLATFORM</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebarCollapseBtn" title="Recolher/Expandir menu" aria-label="Recolher ou expandir menu lateral">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">PLATAFORMA</div>
+
+        <a href="#dashboard" class="nav-item active" data-nav="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Central de Controle</span>
+        </a>
+
+        <div class="nav-submenu-wrapper" id="submenuPerfilWrap">
+          <div class="nav-item-row">
+            <a href="#perfil" class="nav-item" data-nav="perfil">
+              <i data-lucide="user-check"></i>
+              <span class="nav-label">Perfil Profissional</span>
+            </a>
+            <button type="button" class="submenu-toggle" data-submenu="submenuPerfil" aria-label="Abrir submenu Perfil" aria-expanded="false">
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+          <div class="nav-submenu" id="submenuPerfil">
+            <a href="#perfil" class="nav-subitem" data-nav="perfil" data-subanchor="perfil-sobre">Sobre Mim</a>
+            <a href="#perfil" class="nav-subitem" data-nav="perfil" data-subanchor="perfil-experiencia">Experiências</a>
+            <a href="#perfil" class="nav-subitem" data-nav="perfil" data-subanchor="perfil-formacao">Formação Acadêmica</a>
+            <a href="#perfil" class="nav-subitem" data-nav="perfil" data-subanchor="perfil-competencias">Competências</a>
+            <a href="#perfil" class="nav-subitem" data-nav="perfil" data-subanchor="perfil-certificacoes">Capacitações</a>
+          </div>
+        </div>
+
+        <a href="#projetos" class="nav-item" data-nav="projetos">
+          <i data-lucide="folder-git-2"></i>
+          <span class="nav-label">Projetos</span>
+          <span class="nav-badge">8</span>
+        </a>
+
+        <div class="nav-group-label">ENGENHARIA &amp; OPS</div>
+
+        <a href="#techlab" class="nav-item" data-nav="techlab">
+          <i data-lucide="flask-conical"></i>
+          <span class="nav-label">Tech Lab</span>
+        </a>
+
+        <a href="#ia" class="nav-item" data-nav="ia">
+          <i data-lucide="bot"></i>
+          <span class="nav-label">Central de IA</span>
+        </a>
+
+        <a href="#tools" class="nav-item" data-nav="tools">
+          <i data-lucide="wrench"></i>
+          <span class="nav-label">Central de Ferramentas</span>
+        </a>
+
+        <a href="#monitoring" class="nav-item" data-nav="monitoring">
+          <i data-lucide="activity"></i>
+          <span class="nav-label">Monitoramento</span>
+        </a>
+
+        <a href="#docs" class="nav-item" data-nav="docs">
+          <i data-lucide="book-open"></i>
+          <span class="nav-label">Documentação &amp; Guias</span>
+        </a>
+
+        <div class="nav-group-label">ENTRETENIMENTO</div>
+
+        <div class="nav-submenu-wrapper" id="submenuGamesWrap">
+          <div class="nav-item-row">
+            <a href="#games" class="nav-item" data-nav="games">
+              <i data-lucide="gamepad-2"></i>
+              <span class="nav-label">Game Center</span>
+              <span class="nav-badge accent">4</span>
+            </a>
+            <button type="button" class="submenu-toggle" data-submenu="submenuGames" aria-label="Abrir submenu Jogos" aria-expanded="false">
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+          <div class="nav-submenu" id="submenuGames">
+            <a href="#games" class="nav-subitem" data-nav="games" data-launch-game="doom">DOOM.js: Data Center</a>
+            <a href="#games" class="nav-subitem" data-nav="games" data-launch-game="csaim">cs_aim_portfolio</a>
+            <a href="#games" class="nav-subitem" data-nav="games" data-launch-game="fyfirewall">fy_firewall_day</a>
+            <a href="#games" class="nav-subitem" data-nav="games" data-launch-game="kernel95">KERNEL PANIC 95</a>
+          </div>
+        </div>
+
+        <div class="nav-group-label">SISTEMA</div>
+
+        <a href="#notifications" class="nav-item" data-nav="notifications">
+          <i data-lucide="bell"></i>
+          <span class="nav-label">Notificações</span>
+          <span class="nav-badge warn" id="sidebarNotifBadge">3</span>
+        </a>
+
+        <a href="#settings" class="nav-item" data-nav="settings">
+          <i data-lucide="sliders-horizontal"></i>
+          <span class="nav-label">Personalização</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-card">
+          <img id="sidebarAvatarImg" src="./assets/images/glauco-guedes.jpg" alt="Glauco Guedes" class="sidebar-avatar-thumb" onerror="this.onerror=null;this.src='./assets/images/glauco-profile.png';" />
+          <span class="pulse-dot online" id="sidebarConnDot"></span>
+          <div class="sidebar-status-info">
+            <strong id="sidebarConnText">Navegador Online</strong>
+            <small>Catolé do Rocha, PB</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+      <!-- Top Bar -->
+      <header class="topbar" id="appHeader">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb" id="topbarBreadcrumb">
+            <span class="crumb-root">GG // OS</span>
+            <i data-lucide="chevron-right"></i>
+            <strong id="currentSectionTitle">Central de Controle</strong>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <button type="button" class="cmd-trigger" id="openCmdPaletteBtn" aria-label="Abrir central de comandos CTRL+K">
+            <i data-lucide="search"></i>
+            <span>Buscar páginas, projetos, ferramentas, jogos...</span>
+            <kbd>CTRL + K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="clock-pill" title="Data e hora atual">
+            <i data-lucide="clock"></i>
+            <span id="liveClock">--:--:--</span>
+            <span class="clock-sep">|</span>
+            <span id="liveDate">--/--/----</span>
+          </div>
+
+          <div class="conn-pill online" id="headerConnPill" title="Status de conexão do navegador">
+            <span class="pulse-dot"></span>
+            <span id="headerConnLabel">ONLINE</span>
+          </div>
+
+          <button type="button" class="icon-btn" id="quickSoundBtn" title="Ativar/Desativar efeitos sonoros" aria-label="Alternar sons">
+            <i data-lucide="volume-x"></i>
+          </button>
+
+          <button type="button" class="icon-btn" id="quickThemeBtn" title="Alternar tema Claro/Escuro" aria-label="Alternar tema">
+            <i data-lucide="sun"></i>
+          </button>
+
+          <button type="button" class="icon-btn" id="quickFullscreenBtn" title="Modo tela cheia" aria-label="Alternar tela cheia">
+            <i data-lucide="maximize"></i>
+          </button>
+
+          <button type="button" class="icon-btn" id="openTutorialBtn" title="Tutorial interativo" aria-label="Abrir tutorial">
+            <i data-lucide="help-circle"></i>
+          </button>
+
+          <button type="button" class="icon-btn notif-bell-btn" id="headerNotifBtn" title="Central de Notificações" aria-label="Abrir notificações">
+            <i data-lucide="bell"></i>
+            <span class="bell-badge" id="headerNotifBadge">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sections Viewport -->
+      <main class="viewport" id="mainViewport">
+        <section id="sec-dashboard" class="page-section active" aria-label="Central de Controle"></section>
+        <section id="sec-perfil" class="page-section" aria-label="Perfil Profissional"></section>
+        <section id="sec-projetos" class="page-section" aria-label="Projetos Profissionais"></section>
+        <section id="sec-techlab" class="page-section" aria-label="Laboratório Tecnológico"></section>
+        <section id="sec-ia" class="page-section" aria-label="Central de Inteligência Artificial"></section>
+        <section id="sec-tools" class="page-section" aria-label="Central de Ferramentas"></section>
+        <section id="sec-monitoring" class="page-section" aria-label="Central de Monitoramento"></section>
+        <section id="sec-docs" class="page-section" aria-label="Documentação e Guias"></section>
+        <section id="sec-games" class="page-section" aria-label="Game Center"></section>
+        <section id="sec-notifications" class="page-section" aria-label="Central de Notificações"></section>
+        <section id="sec-settings" class="page-section" aria-label="Central de Personalização"></section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-left">
+          <strong>Glauco Guedes</strong> &mdash; Desenvolvedor Full Stack &amp; Infraestrutura de TI &bull; Catolé do Rocha, PB
+        </div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/glauco-guedes-professionaltech/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/glaucoguedes16-prog" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:glaucoguedes16@gmail.com">glaucoguedes16@gmail.com</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="backToTop" class="back-to-top" title="Voltar ao topo" aria-label="Voltar ao topo">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Command Palette Modal (CTRL+K) -->
+  <div id="cmdPaletteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmdPaletteTitle" hidden>
+    <div class="modal-panel cmd-panel">
+      <div class="cmd-input-row">
+        <i data-lucide="terminal"></i>
+        <input type="text" id="cmdSearchInput" aria-label="Buscar na plataforma" placeholder="Digite um comando, página, projeto, ferramenta ou jogo... (ex: cidr, doom, aws, sudo glauco)" autocomplete="off" />
+        <button type="button" class="icon-btn" id="closeCmdPaletteBtn" aria-label="Fechar busca"><i data-lucide="x"></i></button>
+      </div>
+      <div class="cmd-results" id="cmdResultsList"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;&darr;</kbd> Navegar</span>
+        <span><kbd>Enter</kbd> Executar</span>
+        <span><kbd>ESC</kbd> Fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+    <div class="modal-panel detail-panel">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Detalhes</h3>
+        <button type="button" class="icon-btn" id="closeDetailModalBtn" aria-label="Fechar modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Tutorial Modal -->
+  <div id="tutorialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+    <div class="modal-panel tutorial-panel">
+      <div class="modal-header">
+        <h3 id="tutorialTitle">Guia Rápido da Plataforma</h3>
+        <button type="button" class="icon-btn" id="closeTutorialBtn" aria-label="Fechar tutorial"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="tutorialBody"></div>
+      <div class="modal-footer tutorial-footer">
+        <div class="tutorial-dots" id="tutorialDots"></div>
+        <div class="tutorial-actions">
+          <button type="button" class="btn btn-ghost" id="tutorialPrevBtn">Anterior</button>
+          <button type="button" class="btn btn-neon" id="tutorialNextBtn">Próximo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Hidden File Input for Local Profile Photo Upload -->
+  <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+
+  <!-- Modular JavaScript -->
+  <script src="./js/data.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/fx.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/settings.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/profile.js"></script>
+  <script src="./js/projects.js"></script>
+  <script src="./js/techlab.js"></script>
+  <script src="./js/ai-center.js"></script>
+  <script src="./js/tools.js"></script>
+  <script src="./js/monitoring.js"></script>
+  <script src="./js/docs.js"></script>
+  <script src="./js/games/doom-datacenter.js"></script>
+  <script src="./js/games/cs-aim-portfolio.js"></script>
+  <script src="./js/games/fy-firewall-day.js"></script>
+  <script src="./js/games/kernel-panic-95.js"></script>
+  <script src="./js/games/game-center.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/tutorial.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

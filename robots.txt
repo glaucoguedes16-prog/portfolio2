@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://glaucoguedes16-prog.github.io/portfolio/sitemap.xml
